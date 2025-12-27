@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte Carlo DCF Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #333; color: #eee; line-height: 1.6; }
+        h1, h2 { color: #5cb85c; margin-bottom: 15px; }
+        .container { max-width: 1200px; margin: auto; padding: 20px; background-color: #444; border-radius: 8px; }
+        .section { margin-bottom: 30px; padding: 20px; background-color: #555; border-radius: 8px; }
+        .stats-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .stats-table th, .stats-table td { border: 1px solid #777; padding: 10px; text-align: left; }
+        .stats-table th { background-color: #666; color: #fff; }
+        .plot-container { text-align: center; margin-bottom: 30px; }
+        .plot-container img { max-width: 100%; height: auto; border: 1px solid #777; border-radius: 4px; }
+        .back-link { display: block; text-align: center; margin-top: 30px; font-size: 1.1em; }
+        .back-link a { color: #5cb85c; text-decoration: none; }
+        .back-link a:hover { text-decoration: underline; }
+
+        .sensitivity-table-wrapper { overflow-x: auto; }
+        .sensitivity-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9em; }
+        .sensitivity-table th, .sensitivity-table td { border: 1px solid #777; padding: 8px; text-align: center; white-space: nowrap; }
+        .sensitivity-table th { background-color: #666; color: #fff; position: sticky; left: 0; z-index: 1; }
+        .sensitivity-table th.wacc-header { position: sticky; top: 0; background-color: #666; z-index: 2; }
+        .sensitivity-table tbody th { background-color: #666; color: #fff; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Monte Carlo DCF Valuation Results</h1>
+
+        <div class="section">
+            <h2>{{ company_name }} ({{ ticker }})</h2>
+            <p><strong>Current Stock Price:</strong> ${{ current_price }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Intrinsic Value Distribution Summary</h2>
+            <table class="stats-table">
+                <tr>
+                    <th>Metric</th>
+                    <th>Value per Share</th>
+                </tr>
+                <tr>
+                    <td>Mean Value</td>
+                    <td>${{ mean_value }}</td>
+                </tr>
+                <tr>
+                    <td>Median Value</td>
+                    <td>${{ median_value }}</td>
+                </tr>
+                <tr>
+                    <td>10th Percentile</td>
+                    <td>${{ percentile_10 }}</td>
+                </tr>
+                <tr>
+                    <td>25th Percentile</td>
+                    <td>${{ percentile_25 }}</td>
+                </tr>
+                <tr>
+                    <td>75th Percentile</td>
+                    <td>${{ percentile_75 }}</td>
+                </tr>
+                <tr>
+                    <td>90th Percentile</td>
+                    <td>${{ percentile_90 }}</td>
+                </tr>
+            </table>
+            <p style="margin-top: 20px;"><strong>Correlation between WACC and Intrinsic Value:</strong> {{ correlation }}</p>
+        </div>
+
+        <div class="section plot-container">
+            <h2>Intrinsic Value Distribution</h2>
+            <img src="data:image/png;base64,{{ dist_plot_url }}" alt="Distribution Plot">
+        </div>
+
+        <div class="section plot-container">
+            <h2>WACC vs. Intrinsic Value Correlation</h2>
+            <img src="data:image/png;base64,{{ corr_plot_url }}" alt="Correlation Plot">
+        </div>
+
+        <div class="section">
+            <h2>Sensitivity Analysis: Intrinsic Value per Share (Revenue Growth vs. WACC)</h2>
+            <p>This table shows the intrinsic value per share ($) for different combinations of Base Revenue Growth and WACC.</p>
+            <div class="sensitivity-table-wrapper">
+                <table class="sensitivity-table">
+                    <thead>
+                        <tr>
+                            <th class="wacc-header">Revenue Growth \ WACC</th>
+                            {% for wacc in wacc_rates_sa %}
+                                <th class="wacc-header">{{ wacc }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(growth_rates_sa|length) %}
+                            <tr>
+                                <th>{{ growth_rates_sa[i] }}</th>
+                                {% for value in sensitivity_matrix[i] %}
+                                    <td>{{ '%.2f' | format(value) }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="/">Run Another Analysis</a>
+        </div>
+    </div>
+</body>
+</html>

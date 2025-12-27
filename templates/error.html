@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Monte Carlo DCF</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #333; color: #eee; line-height: 1.6; }
+        h1 { color: #dc3545; margin-bottom: 15px; }
+        .container { max-width: 800px; margin: auto; padding: 20px; background-color: #444; border-radius: 8px; }
+        p { margin-bottom: 10px; }
+        .error-message { color: #ffc107; font-weight: bold; }
+        .back-link { display: block; text-align: center; margin-top: 30px; font-size: 1.1em; }
+        .back-link a { color: #5cb85c; text-decoration: none; }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>An Error Occurred!</h1>
+        <p>Unfortunately, there was a problem processing your request.</p>
+        <p class="error-message">Error Details: {{ message }}</p>
+        <div class="back-link">
+            <a href="/">Go Back to Input Form</a>
+        </div>
+    </div>
+</body>
+</html>
